@@ -1,0 +1,9 @@
+from django.urls import include, path
+from rest_framework.routers import DefaultRouter
+from .views import SessionViewSet
+
+router = DefaultRouter()
+router.register('sessions',SessionViewSet)
+urlpatterns= [
+  path('',include(router.urls)),
+]

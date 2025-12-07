@@ -1,0 +1,31 @@
+<html>
+<body>
+    <nav>
+        <a>Home</a>  {# Lien vers la page d'accueil #}
+        <a href="{% url 'all_conference' %}">Conferences</a>  {# Lien vers la liste des conférences #}
+        <a>Contact</a>  {# Lien vers la page contact #}
+
+        {% if user.is_authenticated %}
+            {# Si l'utilisateur est connecté #}
+            <a>{{ user.username }}</a>  {# Affiche le nom de l'utilisateur connecté #}
+            <a>LOGOUT</a>  {# Texte bouton déconnexion #}
+            <a href="{% url 'logout' %}">logout</a>  {# Lien pour se déconnecter #}
+        {% else %}
+            {# Si l'utilisateur n'est pas connecté #}
+            <a href="{% url 'login' %}">login</a>  {# Lien vers la page de connexion #}
+            <a href="{% url 'register' %}">Inscription</a>  {# Lien vers la page d'inscription #}
+        {% endif %}
+    </nav>
+
+    <div>
+        {% block content %}{% endblock %}  
+        {# Zone où le contenu spécifique de chaque page sera injecté #}
+        {# Ex : formulaire de login, liste des conférences, etc. #}
+    </div>
+
+    <footer>
+        <p>2025-2026</p>  {# Année ou période #}
+        <p>Workshop Django</p>  {# Nom du projet ou workshop #}
+    </footer>
+</body>
+</html>

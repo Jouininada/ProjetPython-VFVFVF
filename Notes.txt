@@ -1,0 +1,85 @@
+Creation des application:  python manage.py startapp UserApp
+
+Dans MyProject/settings.py, ajoute-les à INSTALLED_APPS
+
+ManytoOne: conference = models.ForeignKey(
+        "ConferenceApp.Conference",  
+        on_delete=models.CASCADE,   
+        related_name="sessions"      
+    )
+nektbouha fel Many
+
+OneToOne: user = models.OneToOneField(User, on_delete=models.CASCADE)
+
+------------------------------------------------------------------------------
+
+ManyToMany simple (sans classe intermédiaire)
+
+class Student(models.Model):
+    name = models.CharField(max_length=100)
+
+class Course(models.Model):
+    title = models.CharField(max_length=100)
+    students = models.ManyToManyField(Student)
+-----------------------------------------------------------------------------------
+
+ManyToMany avec classe intermédiaire (through)
+
+class Student(models.Model):
+    name = models.CharField(max_length=100)
+
+class Course(models.Model):
+    title = models.CharField(max_length=100)
+    students = models.ManyToManyField(Student, through="Enrollment")
+
+class Enrollment(models.Model):
+    student = models.ForeignKey(Student, on_delete=models.CASCADE)
+    course = models.ForeignKey(Course, on_delete=models.CASCADE)
+    date_enrolled = models.DateField()
+
+---------------------------------------
+ ki t3ayet lel modele fi ForeignKey tekteb "UserApp.User"
+ user = models.ForeignKey(
+        "UserApp.User",  # Référence le modèle User dans l'app UserApp
+        on_delete=models.CASCADE,  # Si l'utilisateur est supprimé, le comité aussi
+        related_name="commitees"  # Nom utilisé pour accéder aux comités depuis User
+    )
+
+---------------------------------------------
+
+Modifier le nom de la BD
+
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+         'NAME': BASE_DIR / "DSI3.sqlite3",
+    }
+}
+-------------------------------------
+python manage.py makemigrations NomApp
+python manage.py migrate
+python manage.py runserver
+----------------------------------------------------------------------------------
+creer un superuser : python manage.py createsuperuser
+------------------------------
+tzidha fel admin.py mta3 koul aaplication bech taffichiha fel admin dashborad : admin.site.register(user)
+-------------------------------------------------------------------------------------------
+
+Faire les modifications nécessaires pour modifier les noms des modèles affichés dans
+l’interface administrateur. (Utiliser verbose_name_plural )
+
+T7outha models.py
+class Meta:
+        verbose_name_plural = "Conférences"
+----------------------------------------------------------------------------------------------
+Etape 1: GernererId(fonction genrer id)
+Etape2:Appler cette focntion dans save(enregistre toute un objet f west base)
+---------------------------------------------------------------------------------------
+ki tebda aandek colonne wahda testaamel validators
+ki tebda aandk akther men colonne testaamel fonction clean(self)
+on utilise une seule clean par modele
+----------------------------------------------------------------------------------------
+Templates dossier ta7t l MyProject
+Settings.py         'DIRS': [BASE_DIR /'GestionConference3IA4/template'],
+-------------------------------------------------------------
+forms et urls 7na nesn3oiuhom

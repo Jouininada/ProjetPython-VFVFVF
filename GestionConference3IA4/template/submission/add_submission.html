@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+{% if object.pk %}
+    {# Si l'objet existe déjà (a une clé primaire), on est en mode modification #}
+    <h2>Modifier une soumission</h2>
+{% else %}
+    {# Si l'objet n'existe pas encore, on est en mode ajout #}
+    <h2>Ajouter une soumission</h2>
+{% endif %}
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}  {# Protège le formulaire contre les attaques CSRF #}
+    {{ form.as_p }}    {# Affiche tous les champs du formulaire automatiquement #}
+    <button type="submit" class="btn btn-primary">
+        {% if object.pk %} 
+            {# Texte du bouton pour la modification #}
+            Enregistrer 
+        {% else %} 
+            {# Texte du bouton pour l'ajout #}
+            Envoyer 
+        {% endif %}
+    </button>
+</form>
+
+<a href="{% url 'list_submission' %}" class="btn btn-secondary mt-2">Retour</a>
+
+{% endblock %}
